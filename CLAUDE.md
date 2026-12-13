@@ -18,7 +18,8 @@
 ## Технічні правила
 - Статичний сайт: чистий HTML/CSS/JS, без збірки і фреймворків, поки це не заважає.
 - Дані: `data/venues.json` (міста → райони → заклади). Тексти інтерфейсу: `i18n/en.json`.
-- Хостинг: GitHub Pages з гілки `main`.
+- Репозиторій: https://github.com/Nikandrenalina/angeles-deals (акаунт власника: Nikandrenalina). Перед роботою перевір, що Claude підключений саме до нього.
+- Хостинг: GitHub Pages з гілки `main`: https://nikandrenalina.github.io/angeles-deals/
 - Перевірка: `python3 -m http.server 8080` + Playwright зі скриншотами на 390×844.
 - Тестові заклади вигадані і позначені як демо. Не видавати їх за реальні.
 - Перед великою зміною: коміт у git і plan mode.
