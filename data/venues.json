@@ -1,0 +1,243 @@
+{
+  "_help": "DEMO DATA. To add a venue: copy one block between { } inside \"venues\", paste it after the last one (add a comma between blocks), change the text, and commit. Fields: id (unique, latin letters and dashes), area (one of the ids in \"areas\"), category (one of the ids in \"categories\"), validUntil (YYYY-MM-DD), price/oldPrice in pesos (optional).",
+  "site": {
+    "contactUrl": "",
+    "contactNote": "Put a Messenger / WhatsApp / Google Form link here for venue owners."
+  },
+  "areas": [
+    {
+      "id": "balibago",
+      "name": "Balibago"
+    },
+    {
+      "id": "pulung-maragul",
+      "name": "Pulung Maragul"
+    },
+    {
+      "id": "anunas",
+      "name": "Anunas"
+    },
+    {
+      "id": "sto-rosario",
+      "name": "Sto. Rosario"
+    },
+    {
+      "id": "clark",
+      "name": "Clark"
+    }
+  ],
+  "categories": [
+    {
+      "id": "barber",
+      "name": "Barber",
+      "icon": "💈"
+    },
+    {
+      "id": "salon",
+      "name": "Salon & Nails",
+      "icon": "💅"
+    },
+    {
+      "id": "massage",
+      "name": "Massage & Spa",
+      "icon": "💆"
+    },
+    {
+      "id": "food",
+      "name": "Food & Cafe",
+      "icon": "🍜"
+    },
+    {
+      "id": "bar",
+      "name": "Bar & Nightlife",
+      "icon": "🍺"
+    },
+    {
+      "id": "fitness",
+      "name": "Gym & Fitness",
+      "icon": "🏋️"
+    }
+  ],
+  "venues": [
+    {
+      "id": "kuya-fades",
+      "name": "Kuya Fades Barbershop",
+      "category": "barber",
+      "area": "balibago",
+      "address": "Near Fields Ave, Balibago",
+      "hours": "10:00–21:00 daily",
+      "phone": "+639000000001",
+      "whatsapp": "",
+      "facebook": "",
+      "deal": "Haircut + hot towel shave",
+      "dealDetails": "Classic haircut, hot towel shave and hair wash. Walk-ins welcome, show the code before you pay.",
+      "price": 250,
+      "oldPrice": 400,
+      "code": "ANG-KUYA10",
+      "validUntil": "2027-03-31",
+      "featured": true
+    },
+    {
+      "id": "lola-nails",
+      "name": "Lola's Nail Studio",
+      "category": "salon",
+      "area": "pulung-maragul",
+      "address": "MacArthur Hwy, Pulung Maragul",
+      "hours": "09:00–19:00, closed Mon",
+      "phone": "+639000000002",
+      "whatsapp": "",
+      "facebook": "",
+      "deal": "Mani + pedi combo",
+      "dealDetails": "Manicure and pedicure with regular polish. Gel upgrade +₱150.",
+      "price": 299,
+      "oldPrice": 450,
+      "code": "ANG-LOLA15",
+      "validUntil": "2027-02-28",
+      "featured": false
+    },
+    {
+      "id": "hilot-haven",
+      "name": "Hilot Haven Spa",
+      "category": "massage",
+      "area": "balibago",
+      "address": "Don Juico Ave, Balibago",
+      "hours": "12:00–00:00 daily",
+      "phone": "+639000000003",
+      "whatsapp": "+639000000003",
+      "facebook": "",
+      "deal": "1-hour traditional hilot massage",
+      "dealDetails": "Filipino hilot with warm coconut oil. Add 30 min foot reflexology for ₱150.",
+      "price": 350,
+      "oldPrice": 500,
+      "code": "ANG-HILOT",
+      "validUntil": "2027-03-31",
+      "featured": true
+    },
+    {
+      "id": "sisig-corner",
+      "name": "Sisig Corner",
+      "category": "food",
+      "area": "sto-rosario",
+      "address": "Sto. Rosario St, near the church",
+      "hours": "10:00–22:00 daily",
+      "phone": "+639000000004",
+      "whatsapp": "",
+      "facebook": "",
+      "deal": "Free iced tea with any sisig plate",
+      "dealDetails": "Original Kapampangan sisig with rice. One free iced tea per plate, dine-in only.",
+      "price": null,
+      "oldPrice": null,
+      "code": "ANG-SISIG",
+      "validUntil": "2027-01-31",
+      "featured": true
+    },
+    {
+      "id": "sunset-taps",
+      "name": "Sunset Taps Bar",
+      "category": "bar",
+      "area": "balibago",
+      "address": "Walking Street, Balibago",
+      "hours": "17:00–03:00 daily",
+      "phone": "+639000000005",
+      "whatsapp": "",
+      "facebook": "",
+      "deal": "Happy hour: 2 local beers for ₱120",
+      "dealDetails": "Every day 17:00–20:00. Show the code to the bartender.",
+      "price": 120,
+      "oldPrice": 180,
+      "code": "ANG-TAPS2",
+      "validUntil": "2027-03-31",
+      "featured": false
+    },
+    {
+      "id": "ironside-gym",
+      "name": "Ironside Gym",
+      "category": "fitness",
+      "area": "anunas",
+      "address": "Anunas Rd, near the market",
+      "hours": "06:00–22:00, Sun 08:00–18:00",
+      "phone": "+639000000006",
+      "whatsapp": "",
+      "facebook": "",
+      "deal": "First week pass for ₱300",
+      "dealDetails": "7 days unlimited access, free first session with a trainer. New members only.",
+      "price": 300,
+      "oldPrice": 600,
+      "code": "ANG-IRON7",
+      "validUntil": "2027-02-28",
+      "featured": false
+    },
+    {
+      "id": "clark-cuts",
+      "name": "Clark Cuts & Co.",
+      "category": "barber",
+      "area": "clark",
+      "address": "Clark Freeport Zone",
+      "hours": "10:00–20:00 daily",
+      "phone": "+639000000007",
+      "whatsapp": "",
+      "facebook": "",
+      "deal": "Kids haircut half price on weekdays",
+      "dealDetails": "Children under 12, Monday to Friday. Adult cut ₱350.",
+      "price": 125,
+      "oldPrice": 250,
+      "code": "ANG-CLARKKID",
+      "validUntil": "2027-03-31",
+      "featured": false
+    },
+    {
+      "id": "anunas-foot",
+      "name": "Anunas Foot Spa",
+      "category": "massage",
+      "area": "anunas",
+      "address": "Friendship Hwy, Anunas",
+      "hours": "11:00–23:00 daily",
+      "phone": "+639000000008",
+      "whatsapp": "+639000000008",
+      "facebook": "",
+      "deal": "Foot spa + 30 min reflexology",
+      "dealDetails": "Foot soak, scrub and 30-minute reflexology. Good after a long walk.",
+      "price": 280,
+      "oldPrice": 400,
+      "code": "ANG-FOOT",
+      "validUntil": "2027-02-28",
+      "featured": false
+    },
+    {
+      "id": "kape-clark",
+      "name": "Kape at Clark",
+      "category": "food",
+      "area": "clark",
+      "address": "Near Clark Parade Grounds",
+      "hours": "07:00–21:00 daily",
+      "phone": "+639000000009",
+      "whatsapp": "",
+      "facebook": "",
+      "deal": "Buy 1 take 1 brewed coffee before 10 AM",
+      "dealDetails": "Local Batangas barako coffee. Weekdays 07:00–10:00.",
+      "price": null,
+      "oldPrice": null,
+      "code": "ANG-KAPE11",
+      "validUntil": "2027-03-31",
+      "featured": false
+    },
+    {
+      "id": "glow-salon-pm",
+      "name": "Glow Hair Salon",
+      "category": "salon",
+      "area": "pulung-maragul",
+      "address": "Pulung Maragul, near the barangay hall",
+      "hours": "09:00–20:00 daily",
+      "phone": "+639000000010",
+      "whatsapp": "",
+      "facebook": "",
+      "deal": "Hair treatment 20% off",
+      "dealDetails": "Keratin or hot oil treatment, any hair length. Book by phone a day before.",
+      "price": 640,
+      "oldPrice": 800,
+      "code": "ANG-GLOW20",
+      "validUntil": "2027-01-31",
+      "featured": false
+    }
+  ]
+}
