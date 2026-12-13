@@ -1,29 +1,41 @@
 {
-  "_help": "DEMO DATA. To add a venue: copy one block between { } inside \"venues\", paste it after the last one (add a comma between blocks), change the text, and commit. Fields: id (unique, latin letters and dashes), area (one of the ids in \"areas\"), category (one of the ids in \"categories\"), validUntil (YYYY-MM-DD), price/oldPrice in pesos (optional).",
+  "_help": "DEMO DATA. To add a venue: copy one block between { } inside \"venues\", paste it after the last one (add a comma between blocks), change the text, and commit. Fields: id (unique, latin letters and dashes), area (one of the ids in \"areas\"; the area decides the city), category (one of the ids in \"categories\"), validUntil (YYYY-MM-DD), price/oldPrice in pesos (optional). To add a city: add it to \"cities\", then add its areas with \"city\": \"<city id>\".",
   "site": {
     "contactUrl": "",
     "contactNote": "Put a Messenger / WhatsApp / Google Form link here for venue owners."
   },
+  "cities": [
+    {
+      "id": "angeles",
+      "name": "Angeles & Clark",
+      "region": "Pampanga"
+    }
+  ],
   "areas": [
     {
       "id": "balibago",
-      "name": "Balibago"
+      "name": "Balibago",
+      "city": "angeles"
     },
     {
       "id": "pulung-maragul",
-      "name": "Pulung Maragul"
+      "name": "Pulung Maragul",
+      "city": "angeles"
     },
     {
       "id": "anunas",
-      "name": "Anunas"
+      "name": "Anunas",
+      "city": "angeles"
     },
     {
       "id": "sto-rosario",
-      "name": "Sto. Rosario"
+      "name": "Sto. Rosario",
+      "city": "angeles"
     },
     {
       "id": "clark",
-      "name": "Clark"
+      "name": "Clark",
+      "city": "angeles"
     }
   ],
   "categories": [

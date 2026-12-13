@@ -34,6 +34,7 @@
   }
   function setParams(p) {
     const qs = new URLSearchParams();
+    if (p.city && DATA.cities && p.city !== DATA.cities[0].id) qs.set("city", p.city);
     if (p.area) qs.set("area", p.area);
     if (p.cat) qs.set("cat", p.cat);
     if (p.q) qs.set("q", p.q);
@@ -43,13 +44,19 @@
 
   // ---------- list ----------
   function renderList(params) {
-    const state = { area: params.get("area") || "", cat: params.get("cat") || "", q: params.get("q") || "" };
+    const cities = DATA.cities || [{ id: "", name: "" }];
+    const state = { city: params.get("city") || cities[0].id, area: params.get("area") || "", cat: params.get("cat") || "", q: params.get("q") || "" };
+    const areasOf = (c) => DATA.areas.filter((a) => !a.city || a.city === c);
+    const cityOf = (v) => (byId(DATA.areas, v.area).city || "");
 
     app.innerHTML = `
       <input class="search" type="search" id="q" placeholder="${esc(t("search.placeholder"))}" value="${esc(state.q)}" autocomplete="off">
+      ${cities.length > 1 ? `<div class="chips cities" role="group" aria-label="City">
+        ${cities.map((c) => `<button class="chip" data-city="${esc(c.id)}">📍 ${esc(c.name)}</button>`).join("")}
+      </div>` : ""}
       <div class="chips areas" role="group" aria-label="Area">
         <button class="chip" data-area="">${esc(t("filter.allAreas"))}</button>
-        ${DATA.areas.map((a) => `<button class="chip" data-area="${esc(a.id)}">${esc(a.name)}</button>`).join("")}
+        ${areasOf(state.city).map((a) => `<button class="chip" data-area="${esc(a.id)}">${esc(a.name)}</button>`).join("")}
       </div>
       <div class="chips cats" role="group" aria-label="Category">
         <button class="chip" data-cat="">${esc(t("filter.allCategories"))}</button>
@@ -66,6 +73,7 @@
       app.querySelectorAll("[data-cat]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.cat === state.cat));
       const q = state.q.trim().toLowerCase();
       const list = DATA.venues
+        .filter((v) => !state.city || !cityOf(v) || cityOf(v) === state.city)
         .filter((v) => !state.area || v.area === state.area)
         .filter((v) => !state.cat || v.category === state.cat)
         .filter((v) => !q || [v.name, v.deal, v.dealDetails, byId(DATA.categories, v.category).name, byId(DATA.areas, v.area).name]
@@ -79,6 +87,7 @@
       if (reset) reset.onclick = () => { state.area = state.cat = state.q = ""; app.querySelector("#q").value = ""; setParams(state); update(); };
     }
 
+    app.querySelectorAll("[data-city]").forEach((b) => { b.setAttribute("aria-pressed", b.dataset.city === state.city); b.onclick = () => { state.city = b.dataset.city; state.area = ""; setParams(state); renderList(new URLSearchParams(location.hash.split("?")[1] || "")); }; });
     app.querySelectorAll("[data-area]").forEach((b) => b.onclick = () => { state.area = b.dataset.area; setParams(state); update(); });
     app.querySelectorAll("[data-cat]").forEach((b) => b.onclick = () => { state.cat = b.dataset.cat; setParams(state); update(); });
     app.querySelector("#q").oninput = (e) => { state.q = e.target.value; setParams(state); update(); };
