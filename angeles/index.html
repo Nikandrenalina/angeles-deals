@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Promos in Angeles City &amp; Clark</title>
+<meta name="description" content="Current promos from local barbers, salons, cafés, gyms, clinics and family stays in Angeles City and Clark, Pampanga. Regular price shown next to every promo.">
+<meta name="theme-color" content="#d95d39">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<!-- New city = copy this folder, rename it to the city id and change data-city below. -->
+<body data-base="../" data-city="angeles">
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a href="../" class="brand"><span class="logo" aria-hidden="true">%</span><span class="name" data-brand></span></a>
+    <a href="#promos" class="hide-s" data-i18n="nav.promos">Promos</a>
+    <a href="#owners" class="hide-s" data-i18n="nav.owners">For business owners</a>
+    <span class="spacer"></span>
+    <a href="#add" class="cta"><span class="hide-s" data-i18n="nav.add"></span><span class="show-s" data-i18n="nav.addShort"></span></a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> <span data-i18n="city.eyebrow"></span></span>
+      <h1><span data-i18n="city.h1a"></span><span class="hl" data-i18n="city.h1b"></span></h1>
+      <p class="lede" data-i18n="city.lede"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#promos" data-i18n="city.browse">Browse promos</a>
+        <a class="btn btn-ghost" href="#owners" data-i18n="city.owner">I own a business</a>
+      </div>
+      <ul class="hero-points">
+        <li><span class="check" aria-hidden="true">✓</span> <span data-i18n="hero.points1"></span></li>
+        <li><span class="check" aria-hidden="true">✓</span> <span data-i18n="hero.points2"></span></li>
+        <li><span class="check" aria-hidden="true">✓</span> <span data-i18n="hero.points3"></span></li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <img src="../assets/img/cafe.webp" width="1000" height="476" alt="Illustration of a sunny local café with a jeepney passing outside">
+      <figcaption class="hero-card">
+        <span class="big" data-i18n="hero.cardBig">₱0</span>
+        <p data-i18n="hero.cardText"></p>
+      </figcaption>
+    </figure>
+  </div>
+  <div class="wrap">
+    <div class="demo-banner" role="note" id="demo-banner" hidden>
+      <span class="tag" data-i18n="demo.tag">DEMO</span>
+      <p data-i18n="demo.text"></p>
+    </div>
+  </div>
+</header>
+
+<main>
+<section id="promos">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="list.title">Promos near you</h2>
+      <p data-i18n="list.sub"></p>
+    </div>
+
+    <div class="filters">
+      <p class="filter-label" id="cat-label" data-i18n="list.category">Category</p>
+      <div class="pills" role="group" aria-labelledby="cat-label" id="cat-pills"></div>
+      <p class="filter-label" id="area-label" data-i18n="list.area">Area</p>
+      <div class="pills" role="group" aria-labelledby="area-label" id="area-pills"></div>
+      <div class="search-row">
+        <input type="search" id="search" data-i18n-ph="list.search" data-i18n-label="list.search" autocomplete="off">
+        <button type="button" class="reset-btn" id="reset" data-i18n="list.reset">Reset filters</button>
+      </div>
+    </div>
+
+    <p class="result-count" id="result-count" aria-live="polite"><span class="loading">Loading…</span></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" hidden>
+      <h3 data-i18n="list.emptyTitle"></h3>
+      <p data-i18n="list.emptyText"></p>
+      <button type="button" class="btn btn-primary" id="empty-reset" data-i18n="list.showAll">Show all promos</button>
+    </div>
+
+    <div class="steps" style="margin-top:36px">
+      <div class="step"><div class="num">1</div><h3 data-i18n="steps.1t"></h3><p data-i18n="steps.1"></p></div>
+      <div class="step"><div class="num">2</div><h3 data-i18n="steps.2t"></h3><p data-i18n="steps.2"></p></div>
+      <div class="step"><div class="num">3</div><h3 data-i18n="steps.3t"></h3><p data-i18n="steps.3"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="owners">
+  <div class="wrap">
+    <div class="owners">
+      <h2 data-i18n="owners.title"></h2>
+      <p class="sub" data-i18n="owners.sub"></p>
+      <div class="owners-grid">
+        <div>
+          <ul class="benefits">
+            <li><strong data-i18n="owners.b1t"></strong><span data-i18n="owners.b1"></span></li>
+            <li><strong data-i18n="owners.b2t"></strong><span data-i18n="owners.b2"></span></li>
+            <li><strong data-i18n="owners.b3t"></strong><span data-i18n="owners.b3"></span></li>
+            <li><strong data-i18n="owners.b4t"></strong><span data-i18n="owners.b4"></span></li>
+            <li><strong data-i18n="owners.b5t"></strong><span data-i18n="owners.b5"></span></li>
+            <li><strong data-i18n="owners.b6t"></strong><span data-i18n="owners.b6"></span></li>
+          </ul>
+          <ol class="owner-steps">
+            <li><span class="n">1</span><p><strong data-i18n="owners.s1t"></strong> <span data-i18n="owners.s1"></span></p></li>
+            <li><span class="n">2</span><p><strong data-i18n="owners.s2t"></strong> <span data-i18n="owners.s2"></span></p></li>
+            <li><span class="n">3</span><p><strong data-i18n="owners.s3t"></strong> <span data-i18n="owners.s3"></span></p></li>
+          </ol>
+          <a class="btn btn-primary" href="#add" data-i18n="owners.cta"></a>
+        </div>
+        <div class="qr-card">
+          <h3 data-i18n="owners.qrTitle"></h3>
+          <p data-i18n="owners.qrText"></p>
+          <div class="qr-box" aria-hidden="true" data-qr></div>
+          <p class="qr-note" data-i18n="owners.qrNote"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="add">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="add.title"></h2>
+      <p data-i18n="add.sub"></p>
+    </div>
+    <div class="form-grid">
+      <form class="add" id="add-form" novalidate>
+        <div class="field">
+          <label for="f-name" data-i18n="add.name"></label>
+          <input id="f-name" type="text" data-i18n-ph="add.namePh" required autocomplete="organization">
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-category" data-i18n="add.category"></label>
+            <select id="f-category" required></select>
+          </div>
+          <div class="field">
+            <label for="f-area" data-i18n="add.area"></label>
+            <select id="f-area" required></select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-messenger"><span data-i18n="add.messenger"></span> <span class="hint" data-i18n="add.messengerHint"></span></label>
+          <input id="f-messenger" type="url" placeholder="https://m.me/yourpage" inputmode="url">
+        </div>
+        <div class="field">
+          <label for="f-promo" data-i18n="add.promo"></label>
+          <textarea id="f-promo" data-i18n-ph="add.promoPh" required></textarea>
+        </div>
+        <div class="field">
+          <label for="f-regular"><span data-i18n="add.regular"></span> <span class="hint" data-i18n="add.regularHint"></span></label>
+          <input id="f-regular" type="text" inputmode="numeric" placeholder="e.g. 250">
+        </div>
+        <div class="field">
+          <label for="f-contact"><span data-i18n="add.contact"></span> <span class="hint" data-i18n="add.contactHint"></span></label>
+          <input id="f-contact" type="text" placeholder="e.g. Maria" autocomplete="name">
+        </div>
+        <button type="submit" class="btn btn-teal" data-i18n="add.submit"></button>
+        <p class="form-note" data-i18n="add.note"></p>
+      </form>
+
+      <div class="output" id="output" hidden>
+        <h3 data-i18n="add.readyTitle"></h3>
+        <p data-i18n="add.readyText"></p>
+        <textarea id="output-text" readonly aria-label="Ready-to-send message"></textarea>
+        <div class="copy-row">
+          <button type="button" class="btn btn-primary" id="copy-btn" data-i18n="add.copy"></button>
+          <a class="btn btn-ghost" id="open-messenger" target="_blank" rel="noopener" hidden data-i18n="add.openMessenger"></a>
+          <span class="copy-status" id="copy-status" aria-live="polite"></span>
+        </div>
+      </div>
+      <div class="output" id="output-placeholder">
+        <h3 data-i18n="add.nextTitle"></h3>
+        <p data-i18n="add.next1"></p>
+        <p style="margin:0" data-i18n="add.next2"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq" class="faq">
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i18n="faq.title"></h2></div>
+    <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
+    <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
+    <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
+    <details><summary data-i18n="faq.q4"></summary><p data-i18n="faq.a4"></p></details>
+    <details><summary data-i18n="faq.q5"></summary><p data-i18n="faq.a5"></p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong data-i18n="footer.about"></strong></p>
+    <p data-i18n="footer.note"></p>
+  </div>
+</footer>
+
+<dialog id="detail" aria-labelledby="dlg-title">
+  <div class="dlg-media" id="dlg-media"></div>
+  <button type="button" class="dlg-close" id="dlg-close" data-i18n-label="dlg.close">✕</button>
+  <div class="dlg-body" id="dlg-body"></div>
+</dialog>
+
+<script src="../assets/js/common.js"></script>
+<script src="../assets/js/city.js"></script>
+</body>
+</html>
