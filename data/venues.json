@@ -1,8 +1,8 @@
 {
   "_help": "DEMO DATA. To add a venue: copy one block between { } inside \"venues\", paste it after the last one (comma between blocks), change the text, commit. Fields: id (unique, latin letters and dashes), demo (true = sample listing, false = real), area (an id from \"areas\"; the area decides the city), category (an id from \"categories\"), price / regularPrice in pesos or null, validUntil and verified as YYYY-MM-DD (verified = date we last checked the offer with the owner), messenger (m.me link or empty). To add a city: add it to \"cities\", add its areas with \"city\": \"<city id>\", copy the folder angeles/ to a folder named after the city id and change data-city in its index.html.",
   "site": {
-    "brand": "Sulit Spots",
-    "brandNote": "WORKING NAME. Change it here and it changes on every page.",
+    "brand": "SulitPass",
+    "brandNote": "Brand name (chosen 22.12.2026). Change it here and it changes on every page.",
     "contactUrl": "",
     "contactNote": "Our own Messenger / WhatsApp link for business owners. Empty = the form only prepares a message to copy."
   },

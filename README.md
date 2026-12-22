@@ -1,4 +1,4 @@
-# Local promos catalog (working name: Sulit Spots)
+# SulitPass: local promos catalog
 
 Mobile-first catalog of local promos from small businesses in the Philippines.
 One brand, cities as sections. First city: Angeles City & Clark (Pampanga) at `/angeles/`.
