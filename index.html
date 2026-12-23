@@ -1,39 +1,111 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Angeles Deals: local promos in Angeles City & Clark</title>
-  <meta name="description" content="Local promos and discount codes at barbers, salons, spas, cafes and bars in Angeles City and Clark, Pampanga.">
-  <meta name="theme-color" content="#e8590c">
-  <meta property="og:title" content="Angeles Deals">
-  <meta property="og:description" content="Local promos in Angeles City & Clark">
-  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Local promos from small businesses in the Philippines</title>
+<meta name="description" content="Current promos from local barbers, salons, cafés, gyms and clinics. Regular price shown next to every promo. Starting with Angeles City & Clark, Pampanga.">
+<meta name="theme-color" content="#d95d39">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Public+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 </head>
-<body>
-  <header class="top">
-    <a href="#/" class="brand">
-      <span class="logo" aria-hidden="true">%</span>
-      <span>
-        <strong data-i18n="site.title">Angeles Deals</strong>
-        <small data-i18n="site.tagline">Local promos in Angeles City & Clark</small>
-      </span>
-    </a>
-  </header>
+<body data-base="">
 
-  <div class="demo" id="demo" data-i18n="demo.banner" hidden></div>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a href="./" class="brand"><span class="logo" aria-hidden="true">%</span><span class="name" data-brand></span></a>
+    <a href="#cities" class="hide-s" data-i18n="nav.cities">Cities</a>
+    <span class="spacer"></span>
+    <a href="angeles/#add" class="cta"><span class="hide-s" data-i18n="nav.add"></span><span class="show-s" data-i18n="nav.addShort"></span></a>
+  </div>
+</nav>
 
-  <main id="app" aria-live="polite">
-    <p class="loading">Loading…</p>
-  </main>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> <span data-i18n="home.eyebrow"></span></span>
+      <h1><span data-i18n="home.h1a"></span><span class="hl" data-i18n="home.h1b"></span><span data-i18n="home.h1c"></span><span class="hl2" data-i18n="home.h1d"></span></h1>
+      <p class="lede" data-i18n="home.lede"></p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#cities" data-i18n="home.browse">Choose your city</a>
+        <a class="btn btn-ghost" href="angeles/#owners" data-i18n="home.owner">I own a business</a>
+      </div>
+      <ul class="hero-points">
+        <li><span class="check" aria-hidden="true">✓</span> <span data-i18n="hero.points1"></span></li>
+        <li><span class="check" aria-hidden="true">✓</span> <span data-i18n="hero.points2"></span></li>
+        <li><span class="check" aria-hidden="true">✓</span> <span data-i18n="hero.points3"></span></li>
+      </ul>
+    </div>
+    <figure class="hero-fig">
+      <img src="assets/img/salon.webp" width="1000" height="476" alt="Illustration of a bright neighborhood salon with plants">
+      <figcaption class="hero-card">
+        <span class="big" data-i18n="hero.cardBig">₱0</span>
+        <p data-i18n="hero.cardText"></p>
+      </figcaption>
+    </figure>
+  </div>
+</header>
 
-  <footer class="foot">
-    <p data-i18n="footer.business">Own a business in Angeles? List your promo for free.</p>
-    <a id="contact" class="btn btn-ghost" hidden data-i18n="footer.contact">Add my business</a>
-    <p class="muted" data-i18n="footer.note">Prices in Philippine pesos (₱).</p>
-  </footer>
+<main>
+<section id="cities">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="home.citiesTitle">Cities</h2>
+      <p data-i18n="home.citiesSub"></p>
+    </div>
+    <div class="city-grid" id="city-grid"><p class="loading">Loading…</p></div>
+  </div>
+</section>
 
-  <script src="app.js"></script>
+<section>
+  <div class="wrap">
+    <div class="sec-head"><h2 data-i18n="home.whyTitle"></h2></div>
+    <div class="steps">
+      <div class="step"><div class="num">₱</div><h3 data-i18n="home.why1t"></h3><p data-i18n="home.why1"></p></div>
+      <div class="step"><div class="num">✓</div><h3 data-i18n="home.why2t"></h3><p data-i18n="home.why2"></p></div>
+      <div class="step"><div class="num">♥</div><h3 data-i18n="home.why3t"></h3><p data-i18n="home.why3"></p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong data-i18n="footer.about"></strong></p>
+    <p data-i18n="footer.note"></p>
+  </div>
+</footer>
+
+<script src="assets/js/common.js"></script>
+<script>
+  Site.load().then((S) => {
+    const { esc, t, DATA } = S;
+    S.applyTexts();
+    document.title = t("home.title");
+    document.querySelectorAll("[data-brand]").forEach((el) => { el.textContent = S.vars.brand; });
+    const count = (c) => {
+      const ids = new Set(DATA.areas.filter((a) => a.city === c.id).map((a) => a.id));
+      return DATA.venues.filter((v) => ids.has(v.area)).length;
+    };
+    document.getElementById("city-grid").innerHTML = DATA.cities.filter((c) => c.live).map((c) => `
+      <a class="card city-card" href="${esc(c.path)}">
+        <div class="card-media"><img src="${S.img(c.image || "cafe")}" alt="" loading="lazy" width="1000" height="476"></div>
+        <div class="card-body">
+          <p class="area-line">📍 ${esc(c.region)}</p>
+          <h3>${esc(c.name)}</h3>
+          <p class="terms">${esc(t("home.cityCount", { n: count(c) }))}</p>
+          <span class="btn btn-primary">${esc(t("home.cityOpen"))} →</span>
+        </div>
+      </a>`).join("") + `
+      <div class="card soon"><div class="card-body">
+        <h3>${esc(t("home.soonTitle"))}</h3>
+        <p class="terms">${esc(t("home.soonText"))}</p>
+      </div></div>`;
+  }).catch(() => { document.getElementById("city-grid").textContent = "Could not load. Please refresh the page."; });
+</script>
 </body>
 </html>
