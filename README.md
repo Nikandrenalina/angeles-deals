@@ -33,8 +33,9 @@ Edit `site.brand` in `data/venues.json`. It changes on every page and in the own
 2. Copy the folder `angeles/` to a folder named after the city id and change `data-city="angeles"` in its `index.html`.
 
 ## Other settings
-- `site.contactUrl`: our Messenger / WhatsApp link for business owners (shows an "Open our Messenger" button in the form).
-- The demo banner hides itself when no venue in the city has `"demo": true`.
+- `site.contactUrl`: where owners send their sign-up message. Paste ONE link: `https://m.me/<page>` (Messenger), `https://wa.me/<number>` (WhatsApp, message is pre-filled) or a Google Form link. The button text adapts. Empty = the form shows "inbox opens soon".
+- `site.showDemo`: `false` hides all demo listings and the demo banner.
+- First real venue: step-by-step guide in `docs/add-first-venue.md` (template: `_venueTemplate` in `data/venues.json`).
 
 ## Run locally
 `python3 -m http.server 8080` and open http://localhost:8080

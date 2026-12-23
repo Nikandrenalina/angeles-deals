@@ -306,3 +306,7 @@ a.btn-teal{color:#fff}
   .filter-label:not(:first-child){margin-top:12px}
   .search-row{margin-top:14px}
 }
+
+.btn-teal-o{background:var(--surface);color:var(--teal);border-color:var(--teal)}
+.btn-teal-o:hover{background:var(--teal);color:#fff}
+.no-channel{margin:14px 0 0;font-weight:700;color:var(--terra-dark)}

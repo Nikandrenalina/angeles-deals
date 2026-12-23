@@ -8,6 +8,7 @@
   const QR_SVG = '<svg viewBox="0 0 100 100" fill="#173f3a"><rect x="4" y="4" width="26" height="26" rx="4" fill="none" stroke="#173f3a" stroke-width="6"/><rect x="70" y="4" width="26" height="26" rx="4" fill="none" stroke="#173f3a" stroke-width="6"/><rect x="4" y="70" width="26" height="26" rx="4" fill="none" stroke="#173f3a" stroke-width="6"/><rect x="13" y="13" width="8" height="8"/><rect x="79" y="13" width="8" height="8"/><rect x="13" y="79" width="8" height="8"/><rect x="42" y="6" width="8" height="8"/><rect x="56" y="16" width="8" height="8"/><rect x="42" y="28" width="8" height="8"/><rect x="8" y="42" width="8" height="8"/><rect x="24" y="52" width="8" height="8"/><rect x="42" y="44" width="14" height="14"/><rect x="64" y="42" width="8" height="8"/><rect x="82" y="52" width="8" height="8"/><rect x="52" y="64" width="8" height="8"/><rect x="70" y="70" width="8" height="8"/><rect x="84" y="80" width="8" height="8"/><rect x="42" y="82" width="8" height="8"/><rect x="62" y="88" width="8" height="8"/></svg>';
 
   let D, city, areas, venues;
+  let openedHere = false; // dialog opened by a click on this page (so the phone's Back button can close it)
   const state = { cat: "", area: "", q: "" };
 
   const areaOf = (v) => S.byId(D.areas, v.area);
@@ -17,6 +18,10 @@
 
   function media(v, alt) {
     const c = catOf(v);
+    if (v.photo) {
+      const src = /^https?:/.test(v.photo) ? v.photo : S.base + v.photo;
+      return `<img src="${esc(src)}" alt="${esc(alt || v.name)}" loading="lazy">`;
+    }
     return c.image
       ? `<img src="${S.img(c.image)}" alt="${esc(alt || c.name)}" loading="lazy" width="1000" height="476">`
       : `<div class="tile" role="img" aria-label="${esc(c.name)}">${c.icon}</div>`;
@@ -78,7 +83,7 @@
     $("result-count").textContent = t("list.count", { n: list.length, total: venues.length });
     $("empty").hidden = list.length !== 0;
     $("grid").innerHTML = list.map(card).join("");
-    $("grid").querySelectorAll("[data-view]").forEach((b) => b.onclick = () => { location.hash = "v=" + b.dataset.view; });
+    $("grid").querySelectorAll("[data-view]").forEach((b) => b.onclick = () => { openedHere = true; location.hash = "v=" + b.dataset.view; });
   }
 
   function resetFilters() {
@@ -112,6 +117,8 @@
       <dl class="dlg-meta">
         <div><dt>${esc(t("dlg.category"))}</dt><dd>${catOf(v).icon} ${esc(catOf(v).name)}</dd></div>
         <div><dt>${esc(t("dlg.area"))}</dt><dd>${esc(areaOf(v).name)}</dd></div>
+        ${v.address ? `<div><dt>${esc(t("dlg.address"))}</dt><dd>${esc(v.address)}</dd></div>` : ""}
+        ${v.hours ? `<div><dt>${esc(t("dlg.hours"))}</dt><dd>${esc(v.hours)}</dd></div>` : ""}
         ${status ? `<div><dt>${esc(t("dlg.status"))}</dt><dd>${esc(status)}</dd></div>` : ""}
       </dl>
       ${validLine(v)}
@@ -137,25 +144,48 @@
     dlg.scrollTop = 0;
   }
   function closeDetail() {
-    if (location.hash.startsWith("#v=")) history.replaceState(null, "", location.pathname + location.search);
-    if (dlg.open) dlg.close();
-    document.title = t("city.title");
+    if (dlg.open) dlg.close(); // the "close" handler below cleans up the address
   }
   $("dlg-close").onclick = closeDetail;
   dlg.addEventListener("click", (e) => { if (e.target === dlg) closeDetail(); });
-  dlg.addEventListener("close", () => { if (location.hash.startsWith("#v=")) history.replaceState(null, "", location.pathname + location.search); document.title = t("city.title"); });
+  dlg.addEventListener("close", () => {
+    document.title = t("city.title");
+    if (!location.hash.startsWith("#v=")) return;
+    if (openedHere) { openedHere = false; history.back(); }   // undo our own history step
+    else history.replaceState(null, "", location.pathname + location.search); // came from a shared link / QR
+  });
   function route() {
     const m = location.hash.match(/^#v=(.+)$/);
     if (m) openDetail(decodeURIComponent(m[1]));
+    else if (dlg.open) { openedHere = false; dlg.close(); } // phone Back button
   }
 
   // ---------- add-your-business form (nothing is sent or stored) ----------
+  // site.contactUrl decides where owners send the message: m.me / facebook.com link, wa.me link or a form link.
+  function channelKind(url) {
+    if (!url) return "none";
+    if (/wa\.me|whatsapp\.com/i.test(url)) return "whatsapp";
+    if (/m\.me|messenger\.com|facebook\.com/i.test(url)) return "messenger";
+    return "form";
+  }
   function setupForm() {
     const opts = (list) => `<option value="">${esc(t("add.choose"))}</option>` + list.map((x) => `<option>${esc(x.name)}</option>`).join("");
     $("f-category").innerHTML = opts(D.categories);
     $("f-area").innerHTML = opts(areas);
-    const contactUrl = D.site && D.site.contactUrl;
-    if (contactUrl) { $("open-messenger").href = contactUrl; $("open-messenger").hidden = false; }
+    const contactUrl = ((D.site && D.site.contactUrl) || "").trim();
+    const kind = channelKind(contactUrl);
+    $("no-channel").hidden = !!contactUrl;
+    if (contactUrl) {
+      $("open-messenger").textContent = t("add.send." + kind);
+      $("open-messenger").hidden = false;
+    }
+    // Opening the channel copies the message first, so the owner only has to paste it.
+    $("open-messenger").onclick = (e) => {
+      const text = $("output-text").value;
+      if (kind === "whatsapp") { e.currentTarget.href = contactUrl + (contactUrl.includes("?") ? "&" : "?") + "text=" + encodeURIComponent(text); return; }
+      e.currentTarget.href = contactUrl;
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { $("copy-status").textContent = t("add.copied"); }, () => {});
+    };
 
     $("add-form").addEventListener("submit", (e) => {
       e.preventDefault();
@@ -205,7 +235,8 @@
     S.vars.short = city.short;
     areas = D.areas.filter((a) => a.city === cityId);
     const areaIds = new Set(areas.map((a) => a.id));
-    venues = D.venues.filter((v) => areaIds.has(v.area));
+    const showDemo = !(D.site && D.site.showDemo === false);
+    venues = D.venues.filter((v) => areaIds.has(v.area) && (showDemo || !v.demo));
 
     S.applyTexts();
     document.title = t("city.title");
