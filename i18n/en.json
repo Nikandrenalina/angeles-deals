@@ -199,7 +199,7 @@
   "add.photoHint": "(your place, product or service)",
   "add.photoNote": "Your photo stays on your phone until you send it. With the Share button it goes together with the message.",
   "add.c1": "I own or manage this business, or have the owner's permission.",
-  "add.c2": "I am responsible for honoring this deal on the stated terms and dates.",
+  "add.c2": "I am responsible for this deal, honoring it on the stated terms and dates, and any permits or licenses it needs.",
   "add.c3": "I allow {brand} to publish my business name, this deal and the photo.",
   "add.share": "Share with photo",
   "add.priceError": "the deal price should be lower than the regular price",

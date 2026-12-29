@@ -288,7 +288,7 @@
         lines.push("Valid: " + (val("f-start") || "now") + " to " + val("f-end"));
         if ($("f-photo").files[0]) lines.push("Photo: attached");
         if (val("f-contact")) lines.push("Contact name: " + val("f-contact"));
-        lines.push("", "Confirmed: owner/authorized ✓, will honor the deal ✓, allows publishing ✓", "", t("add.msgBye"));
+        lines.push("", "Confirmed: owner/authorized ✓, responsible for the deal and its permits ✓, allows publishing ✓", "", t("add.msgBye"));
         text = lines.join("\n");
       }
       $("output-text").value = text;
