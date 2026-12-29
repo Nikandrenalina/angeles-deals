@@ -4,24 +4,31 @@
     "brand": "SulitPass",
     "brandNote": "Brand name (chosen 22.12.2026). Change it here and it changes on every page.",
     "contactUrl": "",
-    "contactNote": "Where owners send their sign-up message. Paste ONE link: m.me/<page> (Messenger), wa.me/<number> (WhatsApp) or a Google Form link. Empty = the form shows 'inbox opens soon'.",
+    "contactNote": "Our Facebook Page Messenger link, e.g. https://m.me/sulitpass (paste it once the Page exists). WhatsApp wa.me or a form link also work. Empty = the form shows 'inbox opens soon'.",
     "showDemo": true,
     "showDemoNote": "Set to false to hide all demo listings (do it once real venues are in).",
     "pass": {
       "_note": "Subscription settings. freeDealsPerDay = how many current deals people see without SulitPass (newest first) (economics: 5-10, not decided). price is a TRIAL guess, not final. checkoutUrl = Stripe Payment Link or checkout page; empty = 'payments open soon'.",
+      "lockEnabled": false,
+      "lockNote": "false = all deals open for everyone (launch, while there are few venues). true = only freeDealsPerDay newest deals open, the rest need SulitPass.",
       "freeDealsPerDay": 5,
       "price": 99,
       "currency": "₱",
       "period": "month",
       "priceIsTrial": true,
-      "adsForFree": true,
+      "adsForFree": false,
       "adEvery": 4,
-      "checkoutUrl": ""
+      "checkoutUrl": "",
+      "adsNote": "true = show ad placeholders between deals for people without SulitPass (turn on when real ads are connected)."
     },
     "company": "BEINTOUCH PTE. LTD.",
     "companyCountry": "Singapore",
     "newDays": 7,
-    "newDaysNote": "A deal shows the NEW badge for this many days after its 'added' date."
+    "newDaysNote": "A deal shows the NEW badge for this many days after its 'added' date.",
+    "analytics": {
+      "goatcounter": "",
+      "_note": "GoatCounter site code (the part before .goatcounter.com). Empty = no counting. Counts page views and clicks on 'Get SulitPass' (event: pass-cta-click), without cookies."
+    }
   },
   "_venueTemplate": {
     "_note": "Copy this block into \"venues\" for a real venue. See docs/add-first-venue.md.",

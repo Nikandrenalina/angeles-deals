@@ -38,12 +38,16 @@ Edit `site.brand` in `data/venues.json`. It changes on every page and in the own
 - First real venue: step-by-step guide in `docs/add-first-venue.md` (template: `_venueTemplate` in `data/venues.json`).
 
 ## Subscription settings (`site.pass` in `data/venues.json`)
+- `lockEnabled`: `false` = all deals open for everyone (launch); texts switch to the `*.open` keys in `i18n/en.json`. `true` = lock beyond `freeDealsPerDay`.
 - `freeDealsPerDay`: newest current deals open without SulitPass (others show a lock). Only deals between `validFrom` and `validUntil` are shown; `added` within `site.newDays` shows NEW. `price` / `priceIsTrial`: shown on the plan card.
 - `adsForFree` / `adEvery`: ad placeholders between cards for people without SulitPass.
 - `checkoutUrl`: Stripe Payment Link or checkout page. Empty = "Payments open soon" + member preview.
 - Venue flags: `sponsored: true` (paid top spot, labelled), `pick: "reason"` (SulitPass Pick badge).
 - Member preview (demo, no payment): open `/angeles/?member=1`, turn off with `?member=0`.
 - Note: the lock is a demo. All deals are in public JSON until a backend checks real subscriptions.
+
+## Counting interest (no server)
+Create a free site at https://www.goatcounter.com, put its code (e.g. `sulitpass`) into `site.analytics.goatcounter`. It counts page views and clicks on "Get SulitPass" (event `pass-cta-click`), without cookies.
 
 ## Run locally
 `python3 -m http.server 8080` and open http://localhost:8080

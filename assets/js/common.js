@@ -11,7 +11,7 @@ window.Site = (function () {
     .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
 
   S.t = (key, vars) => {
-    let s = S.T[key];
+    let s = (S.lockOff && S.T[key + ".open"] != null) ? S.T[key + ".open"] : S.T[key];
     if (s == null) return key;
     const all = Object.assign({}, S.vars, vars || {});
     return s.replace(/\{(\w+)\}/g, (m, k) => (k in all ? all[k] : m));
@@ -29,6 +29,20 @@ window.Site = (function () {
     (root || document).querySelectorAll("[data-i18n-label]").forEach((el) => { el.setAttribute("aria-label", S.t(el.dataset.i18nLabel)); });
   };
 
+  // Page views + button clicks via GoatCounter (no cookies). Disabled while the code is empty.
+  S.loadAnalytics = (code) => {
+    if (!code || S._gc) return;
+    S._gc = true;
+    window.goatcounter = { no_onload: false };
+    const sc = document.createElement("script");
+    sc.async = true; sc.src = "https://gc.zgo.at/count.js";
+    sc.dataset.goatcounter = "https://" + code + ".goatcounter.com/count";
+    document.head.appendChild(sc);
+  };
+  S.track = (name) => {
+    try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path: name, title: name, event: true }); } catch (e) { /* ignore */ }
+  };
+
   S.load = () => Promise.all([
     fetch(base + "i18n/" + LANG + ".json").then((r) => r.json()),
     fetch(base + "data/venues.json", { cache: "no-cache" }).then((r) => r.json()),
@@ -38,6 +52,8 @@ window.Site = (function () {
     const pass = site.pass || {};
     S.vars.brand = site.brand || "Local Deals";
     S.vars.free = pass.freeDealsPerDay != null ? pass.freeDealsPerDay : 5;
+    S.lockOff = pass.lockEnabled === false; // launch: everything open, texts switch to *.open keys
+    S.loadAnalytics((site.analytics || {}).goatcounter);
     S.vars.period = pass.period || "month";
     S.vars.company = site.company || "";
     S.vars.country = site.companyCountry || "";

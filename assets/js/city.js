@@ -63,7 +63,7 @@
       ((a.demo ? 1 : 0) - (b.demo ? 1 : 0)) ||
       String(b.added || "").localeCompare(String(a.added || "")));
   }
-  const isLocked = (v) => !S.member && !unlocked.has(v.id);
+  const isLocked = (v) => !S.lockOff && !S.member && !unlocked.has(v.id);
 
   function badges(v) {
     return (v.demo ? `<span class="badge-demo">${esc(t("card.demo"))}</span>` : "") +
@@ -138,9 +138,9 @@
     const lockedCount = venues.filter(isLocked).length;
     $("result-count").textContent = filtered
       ? t("list.count", { n: list.length, total: venues.length })
-      : (S.member ? t("list.todayMember", { total: venues.length }) : t("list.today", { total: venues.length, free: venues.length - lockedCount, locked: lockedCount }));
+      : (S.member && !S.lockOff ? t("list.todayMember", { total: venues.length }) : t("list.today", { total: venues.length, free: venues.length - lockedCount, locked: lockedCount }));
     $("empty").hidden = list.length !== 0;
-    const showAds = !S.member && pass.adsForFree !== false;
+    const showAds = !S.member && pass.adsForFree === true;
     const every = pass.adEvery || 4;
     $("grid").innerHTML = list.map((v, i) => card(v) + (showAds && (i + 1) % every === 0 && i < list.length - 1 ? adSlot() : "")).join("");
     $("grid").querySelectorAll("[data-view]").forEach((b) => b.onclick = () => { openedHere = true; location.hash = "v=" + b.dataset.view; });
@@ -326,10 +326,12 @@
     $("pass-trial").hidden = !pass.priceIsTrial;
     const cta = $("pass-cta");
     if (pass.checkoutUrl) { cta.href = pass.checkoutUrl; cta.target = "_blank"; cta.rel = "noopener"; }
-    else cta.onclick = (e) => { e.preventDefault(); $("pass-soon").hidden = false; };
+    cta.addEventListener("click", () => S.track("pass-cta-click")); // interest counter
+    if (!pass.checkoutUrl) cta.onclick = (e) => { e.preventDefault(); $("pass-soon").hidden = false; };
     $("pass-preview").onclick = () => { localStorage.setItem("memberPreview", "1"); location.href = location.pathname + "#promos"; location.reload(); };
     $("preview-exit").onclick = () => { localStorage.removeItem("memberPreview"); location.href = location.pathname + "#promos"; location.reload(); };
-    $("preview-banner").hidden = !S.member;
+    $("preview-banner").hidden = !S.member || S.lockOff;
+    $("pass-preview").hidden = S.lockOff; // nothing to preview while everything is open
   }
 
   // ---------- start ----------
