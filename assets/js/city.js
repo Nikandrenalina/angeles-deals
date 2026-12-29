@@ -7,7 +7,8 @@
   const $ = (id) => document.getElementById(id);
   const QR_SVG = '<svg viewBox="0 0 100 100" fill="#173f3a"><rect x="4" y="4" width="26" height="26" rx="4" fill="none" stroke="#173f3a" stroke-width="6"/><rect x="70" y="4" width="26" height="26" rx="4" fill="none" stroke="#173f3a" stroke-width="6"/><rect x="4" y="70" width="26" height="26" rx="4" fill="none" stroke="#173f3a" stroke-width="6"/><rect x="13" y="13" width="8" height="8"/><rect x="79" y="13" width="8" height="8"/><rect x="13" y="79" width="8" height="8"/><rect x="42" y="6" width="8" height="8"/><rect x="56" y="16" width="8" height="8"/><rect x="42" y="28" width="8" height="8"/><rect x="8" y="42" width="8" height="8"/><rect x="24" y="52" width="8" height="8"/><rect x="42" y="44" width="14" height="14"/><rect x="64" y="42" width="8" height="8"/><rect x="82" y="52" width="8" height="8"/><rect x="52" y="64" width="8" height="8"/><rect x="70" y="70" width="8" height="8"/><rect x="84" y="80" width="8" height="8"/><rect x="42" y="82" width="8" height="8"/><rect x="62" y="88" width="8" height="8"/></svg>';
 
-  let D, city, areas, venues;
+  let D, city, areas, venues, pass;
+  let unlocked = new Set(); // ids open today without SulitPass
   let openedHere = false; // dialog opened by a click on this page (so the phone's Back button can close it)
   const state = { cat: "", area: "", q: "" };
 
@@ -47,15 +48,63 @@
       : `<p class="valid">${esc(t("card.validUntil", { date: S.fmtDate(v.validUntil) }))}</p>`;
   }
 
+  // ---------- daily selection ----------
+  // Sponsored (paid top spots) first, then all other deals in an order that changes every day,
+  // so different deals are free on different days. Same order for everyone on the same day.
+  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function dailyOrder(list) {
+    const day = S.today();
+    return list.slice().sort((a, b) =>
+      (expired(a) - expired(b)) ||
+      ((b.sponsored ? 1 : 0) - (a.sponsored ? 1 : 0)) ||
+      ((a.demo ? 1 : 0) - (b.demo ? 1 : 0)) ||
+      (hash(day + a.id) - hash(day + b.id)));
+  }
+  const isLocked = (v) => !S.member && !unlocked.has(v.id);
+
+  function badges(v) {
+    return (v.demo ? `<span class="badge-demo">${esc(t("card.demo"))}</span>` : "") +
+      (v.sponsored ? `<span class="badge-sponsored">${esc(t("card.sponsored"))}</span>` : "");
+  }
+  function pickLine(v) {
+    return v.pick ? `<p class="pick">${esc(t("card.pick"))}: ${esc(v.pick)}</p>` : "";
+  }
+
+  function lockedCard(v) {
+    return `<article class="card locked">
+      <div class="card-media"><div class="blur">${media(v, "")}</div>
+        ${badges(v)}
+        <span class="badge-cat">${catOf(v).icon} ${esc(catOf(v).name)}</span>
+        <span class="lock" aria-hidden="true">🔒</span>
+      </div>
+      <div class="card-body">
+        <p class="area-line">📍 ${esc(areaOf(v).name)}</p>
+        <h3>${esc(t("card.lockedTitle"))}</h3>
+        <p class="terms">${esc(t("card.lockedText"))}</p>
+        <div class="card-actions"><a class="btn btn-teal" href="#pass">${esc(t("card.unlock"))}</a></div>
+      </div>
+    </article>`;
+  }
+
+  function adSlot() {
+    return `<aside class="card ad-slot" aria-label="${esc(t("ad.label"))}">
+      <span class="ad-tag">${esc(t("ad.label"))}</span>
+      <p>${esc(t("ad.text"))}</p>
+      <a class="btn btn-ghost" href="#pass">${esc(t("ad.cta"))}</a>
+    </aside>`;
+  }
+
   function card(v) {
-    return `<article class="card">
+    if (isLocked(v)) return lockedCard(v);
+    return `<article class="card${v.sponsored ? " sponsored" : ""}">
       <div class="card-media">${media(v)}
-        ${v.demo ? `<span class="badge-demo">${esc(t("card.demo"))}</span>` : ""}
+        ${badges(v)}
         <span class="badge-cat">${catOf(v).icon} ${esc(catOf(v).name)}</span>
       </div>
       <div class="card-body">
         <p class="area-line">📍 ${esc(areaOf(v).name)}</p>
         <h3>${esc(v.name)}</h3>
+        ${pickLine(v)}
         <p class="promo">${esc(v.promo)}</p>
         ${priceLine(v)}
         <p class="terms">${esc(v.terms)}</p>
@@ -75,14 +124,21 @@
 
   function render() {
     const q = state.q.trim().toLowerCase();
+    // locked deals are searchable only by what is visible on them (category, area)
+    const hay = (v) => (isLocked(v) ? [catOf(v).name, areaOf(v).name] : [v.name, v.promo, v.terms, v.pick, catOf(v).name, areaOf(v).name]).join(" ").toLowerCase();
     const list = venues
       .filter((v) => !state.cat || v.category === state.cat)
       .filter((v) => !state.area || v.area === state.area)
-      .filter((v) => !q || [v.name, v.promo, v.terms, catOf(v).name, areaOf(v).name].join(" ").toLowerCase().includes(q))
-      .sort((a, b) => (expired(a) - expired(b)) || ((a.demo ? 1 : 0) - (b.demo ? 1 : 0)));
-    $("result-count").textContent = t("list.count", { n: list.length, total: venues.length });
+      .filter((v) => !q || hay(v).includes(q));
+    const filtered = state.cat || state.area || q;
+    const lockedCount = venues.filter(isLocked).length;
+    $("result-count").textContent = filtered
+      ? t("list.count", { n: list.length, total: venues.length })
+      : (S.member ? t("list.todayMember", { total: venues.length }) : t("list.today", { free: venues.length - lockedCount, locked: lockedCount }));
     $("empty").hidden = list.length !== 0;
-    $("grid").innerHTML = list.map(card).join("");
+    const showAds = !S.member && pass.adsForFree !== false;
+    const every = pass.adEvery || 4;
+    $("grid").innerHTML = list.map((v, i) => card(v) + (showAds && (i + 1) % every === 0 && i < list.length - 1 ? adSlot() : "")).join("");
     $("grid").querySelectorAll("[data-view]").forEach((b) => b.onclick = () => { openedHere = true; location.hash = "v=" + b.dataset.view; });
   }
 
@@ -106,11 +162,14 @@
   function openDetail(id) {
     const v = venues.find((x) => x.id === id);
     if (!v) return;
-    $("dlg-media").innerHTML = media(v) + (v.demo ? `<span class="badge-demo">${esc(t("card.demo"))}</span>` : "");
+    // A direct link (QR code at the counter, a link the business shared) always opens its own deal.
+    // Locking applies to browsing the list only.
+    $("dlg-media").innerHTML = media(v) + badges(v);
     const status = v.demo ? t("dlg.statusDemo") : (v.verified ? t("dlg.statusReal", { date: S.fmtDate(v.verified) }) : "");
     $("dlg-body").innerHTML = `
       <p class="area-line">📍 ${esc(areaOf(v).name)} · ${esc(city.short)}</p>
       <h3 id="dlg-title">${esc(v.name)}</h3>
+      ${pickLine(v)}
       <p class="dlg-promo">${esc(v.promo)}</p>
       ${priceLine(v)}
       <p class="dlg-terms">${esc(v.terms)}</p>
@@ -224,6 +283,19 @@
     };
   }
 
+  // ---------- subscription block (no real payment yet) ----------
+  function setupPass() {
+    const price = pass.price != null ? (pass.currency || "₱") + pass.price : "";
+    $("pass-price").textContent = price;
+    $("pass-trial").hidden = !pass.priceIsTrial;
+    const cta = $("pass-cta");
+    if (pass.checkoutUrl) { cta.href = pass.checkoutUrl; cta.target = "_blank"; cta.rel = "noopener"; }
+    else cta.onclick = (e) => { e.preventDefault(); $("pass-soon").hidden = false; };
+    $("pass-preview").onclick = () => { localStorage.setItem("memberPreview", "1"); location.href = location.pathname + "#promos"; location.reload(); };
+    $("preview-exit").onclick = () => { localStorage.removeItem("memberPreview"); location.href = location.pathname + "#promos"; location.reload(); };
+    $("preview-banner").hidden = !S.member;
+  }
+
   // ---------- start ----------
   S.load().then(() => {
     D = S.DATA;
@@ -236,7 +308,11 @@
     areas = D.areas.filter((a) => a.city === cityId);
     const areaIds = new Set(areas.map((a) => a.id));
     const showDemo = !(D.site && D.site.showDemo === false);
-    venues = D.venues.filter((v) => areaIds.has(v.area) && (showDemo || !v.demo));
+    venues = dailyOrder(D.venues.filter((v) => areaIds.has(v.area) && (showDemo || !v.demo)));
+    pass = (D.site && D.site.pass) || {};
+    const free = S.vars.free;
+    unlocked = new Set(venues.filter((v) => !expired(v)).slice(0, free).map((v) => v.id));
+    setupPass();
 
     S.applyTexts();
     document.title = t("city.title");

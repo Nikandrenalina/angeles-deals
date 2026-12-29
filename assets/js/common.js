@@ -34,7 +34,20 @@ window.Site = (function () {
     fetch(base + "data/venues.json", { cache: "no-cache" }).then((r) => r.json()),
   ]).then(([texts, data]) => {
     S.T = texts; S.DATA = data;
-    S.vars.brand = (data.site && data.site.brand) || "Local Deals";
+    const site = data.site || {};
+    const pass = site.pass || {};
+    S.vars.brand = site.brand || "Local Deals";
+    S.vars.free = pass.freeDealsPerDay != null ? pass.freeDealsPerDay : 5;
+    S.vars.period = pass.period || "month";
+    S.vars.company = site.company || "";
+    S.vars.country = site.companyCountry || "";
+    // Demo "member preview": ?member=1 turns it on, ?member=0 off (remembered on this device). Not a real login.
+    try {
+      const q = new URLSearchParams(location.search).get("member");
+      if (q === "1") localStorage.setItem("memberPreview", "1");
+      if (q === "0") localStorage.removeItem("memberPreview");
+      S.member = localStorage.getItem("memberPreview") === "1";
+    } catch (e) { S.member = false; }
     document.documentElement.lang = LANG;
     return S;
   });
