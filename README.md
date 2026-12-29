@@ -38,7 +38,7 @@ Edit `site.brand` in `data/venues.json`. It changes on every page and in the own
 - First real venue: step-by-step guide in `docs/add-first-venue.md` (template: `_venueTemplate` in `data/venues.json`).
 
 ## Subscription settings (`site.pass` in `data/venues.json`)
-- `freeDealsPerDay`: deals open without SulitPass (others show a lock). `price` / `priceIsTrial`: shown on the plan card.
+- `freeDealsPerDay`: newest current deals open without SulitPass (others show a lock). Only deals between `validFrom` and `validUntil` are shown; `added` within `site.newDays` shows NEW. `price` / `priceIsTrial`: shown on the plan card.
 - `adsForFree` / `adEvery`: ad placeholders between cards for people without SulitPass.
 - `checkoutUrl`: Stripe Payment Link or checkout page. Empty = "Payments open soon" + member preview.
 - Venue flags: `sponsored: true` (paid top spot, labelled), `pick: "reason"` (SulitPass Pick badge).

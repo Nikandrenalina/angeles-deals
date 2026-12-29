@@ -1,5 +1,5 @@
 {
-  "_help": "DEMO DATA. To add a venue: copy one block between { } inside \"venues\", paste it after the last one (comma between blocks), change the text, commit. Fields: id (unique, latin letters and dashes), demo (true = sample listing, false = real), area (an id from \"areas\"; the area decides the city), category (an id from \"categories\"), price / regularPrice in pesos or null, validUntil and verified as YYYY-MM-DD (verified = date we last checked the offer with the owner), messenger (m.me link or empty), photo (optional: assets/img/venues/<id>.jpg or a full https link), address (used for Directions), sponsored (true = paid top spot, shown first with a 'Sponsored' label), pick (short reason text = 'SulitPass Pick' badge, our recommendation). To add a city: add it to \"cities\", add its areas with \"city\": \"<city id>\", copy the folder angeles/ to a folder named after the city id and change data-city in its index.html.",
+  "_help": "DEMO DATA. To add a venue: copy one block between { } inside \"venues\", paste it after the last one (comma between blocks), change the text, commit. Fields: id (unique, latin letters and dashes), demo (true = sample listing, false = real), area (an id from \"areas\"; the area decides the city), category (an id from \"categories\"), price / regularPrice in pesos or null, validFrom / validUntil / verified / added as YYYY-MM-DD (deals show only between validFrom and validUntil; 'added' = date we published it, used for the NEW badge and newest-first order) (verified = date we last checked the offer with the owner), messenger (m.me link or empty), photo (optional: assets/img/venues/<id>.jpg or a full https link), address (used for Directions), sponsored (true = paid top spot, shown first with a 'Sponsored' label), pick (short reason text = 'SulitPass Pick' badge, our recommendation). To add a city: add it to \"cities\", add its areas with \"city\": \"<city id>\", copy the folder angeles/ to a folder named after the city id and change data-city in its index.html.",
   "site": {
     "brand": "SulitPass",
     "brandNote": "Brand name (chosen 22.12.2026). Change it here and it changes on every page.",
@@ -8,7 +8,7 @@
     "showDemo": true,
     "showDemoNote": "Set to false to hide all demo listings (do it once real venues are in).",
     "pass": {
-      "_note": "Subscription settings. freeDealsPerDay = how many deals people see without SulitPass (economics: 5-10, not decided). price is a TRIAL guess, not final. checkoutUrl = Stripe Payment Link or checkout page; empty = 'payments open soon'.",
+      "_note": "Subscription settings. freeDealsPerDay = how many current deals people see without SulitPass (newest first) (economics: 5-10, not decided). price is a TRIAL guess, not final. checkoutUrl = Stripe Payment Link or checkout page; empty = 'payments open soon'.",
       "freeDealsPerDay": 5,
       "price": 99,
       "currency": "₱",
@@ -19,7 +19,9 @@
       "checkoutUrl": ""
     },
     "company": "BEINTOUCH PTE. LTD.",
-    "companyCountry": "Singapore"
+    "companyCountry": "Singapore",
+    "newDays": 7,
+    "newDaysNote": "A deal shows the NEW badge for this many days after its 'added' date."
   },
   "_venueTemplate": {
     "_note": "Copy this block into \"venues\" for a real venue. See docs/add-first-venue.md.",
@@ -39,7 +41,9 @@
     "messenger": "https://m.me/businesspage",
     "photo": "assets/img/venues/business-name-area.jpg",
     "sponsored": false,
-    "pick": ""
+    "pick": "",
+    "added": "2027-01-04",
+    "validFrom": ""
   },
   "cities": [
     {
@@ -129,7 +133,9 @@
       "validUntil": "2027-03-31",
       "verified": "",
       "messenger": "",
-      "pick": "Best value haircut"
+      "pick": "Best value haircut",
+      "added": "2026-12-28",
+      "validFrom": ""
     },
     {
       "id": "demo-barber-nepo",
@@ -143,7 +149,9 @@
       "regularPrice": null,
       "validUntil": "2027-02-28",
       "verified": "",
-      "messenger": ""
+      "messenger": "",
+      "added": "2026-12-10",
+      "validFrom": ""
     },
     {
       "id": "demo-cafe-korea-town",
@@ -158,7 +166,9 @@
       "validUntil": "2027-03-31",
       "verified": "",
       "messenger": "",
-      "sponsored": true
+      "sponsored": true,
+      "added": "2026-12-15",
+      "validFrom": ""
     },
     {
       "id": "demo-cafe-clark",
@@ -172,7 +182,9 @@
       "regularPrice": null,
       "validUntil": "2027-01-31",
       "verified": "",
-      "messenger": ""
+      "messenger": "",
+      "added": "2026-12-10",
+      "validFrom": ""
     },
     {
       "id": "demo-salon-nepo",
@@ -186,7 +198,9 @@
       "regularPrice": null,
       "validUntil": "2027-03-31",
       "verified": "",
-      "messenger": ""
+      "messenger": "",
+      "added": "2026-12-10",
+      "validFrom": ""
     },
     {
       "id": "demo-spa-marquee",
@@ -200,7 +214,9 @@
       "regularPrice": 850,
       "validUntil": "2027-02-28",
       "verified": "",
-      "messenger": ""
+      "messenger": "",
+      "added": "2026-12-20",
+      "validFrom": ""
     },
     {
       "id": "demo-gym-clark",
@@ -214,7 +230,9 @@
       "regularPrice": null,
       "validUntil": "2027-03-31",
       "verified": "",
-      "messenger": ""
+      "messenger": "",
+      "added": "2026-12-27",
+      "validFrom": ""
     },
     {
       "id": "demo-gym-korea-town",
@@ -228,7 +246,9 @@
       "regularPrice": 1000,
       "validUntil": "2027-03-31",
       "verified": "",
-      "messenger": ""
+      "messenger": "",
+      "added": "2026-12-10",
+      "validFrom": ""
     },
     {
       "id": "demo-dental-balibago",
@@ -242,7 +262,9 @@
       "regularPrice": null,
       "validUntil": "2027-03-31",
       "verified": "",
-      "messenger": ""
+      "messenger": "",
+      "added": "2026-12-10",
+      "validFrom": ""
     },
     {
       "id": "demo-stay-marquee",
@@ -256,7 +278,9 @@
       "regularPrice": null,
       "validUntil": "2027-03-31",
       "verified": "",
-      "messenger": ""
+      "messenger": "",
+      "added": "2026-12-10",
+      "validFrom": ""
     }
   ]
 }

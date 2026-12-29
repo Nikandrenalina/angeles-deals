@@ -195,16 +195,47 @@
         </div>
         <div class="field">
           <label for="f-promo" data-i18n="add.promo"></label>
-          <textarea id="f-promo" data-i18n-ph="add.promoPh" required></textarea>
+          <input id="f-promo" type="text" data-i18n-ph="add.promoPh" required>
         </div>
         <div class="field">
-          <label for="f-regular"><span data-i18n="add.regular"></span> <span class="hint" data-i18n="add.regularHint"></span></label>
-          <input id="f-regular" type="text" inputmode="numeric" placeholder="e.g. 250">
+          <label for="f-details" data-i18n="add.details"></label>
+          <textarea id="f-details" data-i18n-ph="add.detailsPh"></textarea>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-regular"><span data-i18n="add.regular"></span> <span class="hint" data-i18n="add.regularHint"></span></label>
+            <input id="f-regular" type="number" inputmode="numeric" min="0" step="1" placeholder="200">
+          </div>
+          <div class="field">
+            <label for="f-price"><span data-i18n="add.price"></span> <span class="hint" data-i18n="add.priceHint"></span></label>
+            <input id="f-price" type="number" inputmode="numeric" min="0" step="1" placeholder="150">
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-start" data-i18n="add.start"></label>
+            <input id="f-start" type="date">
+          </div>
+          <div class="field">
+            <label for="f-end" data-i18n="add.end"></label>
+            <input id="f-end" type="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-photo"><span data-i18n="add.photo"></span> <span class="hint" data-i18n="add.photoHint"></span></label>
+          <input id="f-photo" type="file" accept="image/*">
+          <img id="photo-preview" class="photo-preview" alt="" hidden>
+          <p class="hint" data-i18n="add.photoNote"></p>
         </div>
         <div class="field">
           <label for="f-contact"><span data-i18n="add.contact"></span> <span class="hint" data-i18n="add.contactHint"></span></label>
           <input id="f-contact" type="text" placeholder="e.g. Maria" autocomplete="name">
         </div>
+        <fieldset class="consents">
+          <label><input type="checkbox" id="c1" required> <span data-i18n="add.c1"></span></label>
+          <label><input type="checkbox" id="c2" required> <span data-i18n="add.c2"></span></label>
+          <label><input type="checkbox" id="c3" required> <span data-i18n="add.c3"></span></label>
+        </fieldset>
         <button type="submit" class="btn btn-teal" data-i18n="add.submit"></button>
         <p class="form-note" data-i18n="add.note"></p>
       </form>
@@ -214,7 +245,8 @@
         <p data-i18n="add.readyText"></p>
         <textarea id="output-text" readonly aria-label="Ready-to-send message"></textarea>
         <div class="copy-row">
-          <button type="button" class="btn btn-primary" id="copy-btn" data-i18n="add.copy"></button>
+          <button type="button" class="btn btn-primary" id="share-btn" hidden data-i18n="add.share"></button>
+          <button type="button" class="btn btn-ghost" id="copy-btn" data-i18n="add.copy"></button>
           <a class="btn btn-teal-o" id="open-messenger" target="_blank" rel="noopener" hidden></a>
           <span class="copy-status" id="copy-status" aria-live="polite"></span>
         </div>

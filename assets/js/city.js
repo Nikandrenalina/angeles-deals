@@ -7,7 +7,7 @@
   const $ = (id) => document.getElementById(id);
   const QR_SVG = '<svg viewBox="0 0 100 100" fill="#173f3a"><rect x="4" y="4" width="26" height="26" rx="4" fill="none" stroke="#173f3a" stroke-width="6"/><rect x="70" y="4" width="26" height="26" rx="4" fill="none" stroke="#173f3a" stroke-width="6"/><rect x="4" y="70" width="26" height="26" rx="4" fill="none" stroke="#173f3a" stroke-width="6"/><rect x="13" y="13" width="8" height="8"/><rect x="79" y="13" width="8" height="8"/><rect x="13" y="79" width="8" height="8"/><rect x="42" y="6" width="8" height="8"/><rect x="56" y="16" width="8" height="8"/><rect x="42" y="28" width="8" height="8"/><rect x="8" y="42" width="8" height="8"/><rect x="24" y="52" width="8" height="8"/><rect x="42" y="44" width="14" height="14"/><rect x="64" y="42" width="8" height="8"/><rect x="82" y="52" width="8" height="8"/><rect x="52" y="64" width="8" height="8"/><rect x="70" y="70" width="8" height="8"/><rect x="84" y="80" width="8" height="8"/><rect x="42" y="82" width="8" height="8"/><rect x="62" y="88" width="8" height="8"/></svg>';
 
-  let D, city, areas, venues, pass;
+  let D, city, areas, venues, allVenues, pass;
   let unlocked = new Set(); // ids open today without SulitPass
   let openedHere = false; // dialog opened by a click on this page (so the phone's Back button can close it)
   const state = { cat: "", area: "", q: "" };
@@ -48,22 +48,26 @@
       : `<p class="valid">${esc(t("card.validUntil", { date: S.fmtDate(v.validUntil) }))}</p>`;
   }
 
-  // ---------- daily selection ----------
-  // Sponsored (paid top spots) first, then all other deals in an order that changes every day,
-  // so different deals are free on different days. Same order for everyone on the same day.
-  function hash(str) { let h = 2166136261; for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
-  function dailyOrder(list) {
-    const day = S.today();
+  // ---------- current deals ----------
+  // Only deals valid today are shown (ended or not-yet-started ones are hidden automatically).
+  // Order: sponsored (paid top spots) first, then real before demo, then newest first.
+  const current = (v) => !expired(v) && !(v.validFrom && v.validFrom > S.today());
+  function isNew(v) {
+    if (!v.added) return false;
+    const days = (D.site && D.site.newDays) || 7;
+    return (new Date(S.today()) - new Date(v.added)) / 86400000 < days;
+  }
+  function order(list) {
     return list.slice().sort((a, b) =>
-      (expired(a) - expired(b)) ||
       ((b.sponsored ? 1 : 0) - (a.sponsored ? 1 : 0)) ||
       ((a.demo ? 1 : 0) - (b.demo ? 1 : 0)) ||
-      (hash(day + a.id) - hash(day + b.id)));
+      String(b.added || "").localeCompare(String(a.added || "")));
   }
   const isLocked = (v) => !S.member && !unlocked.has(v.id);
 
   function badges(v) {
     return (v.demo ? `<span class="badge-demo">${esc(t("card.demo"))}</span>` : "") +
+      (isNew(v) ? `<span class="badge-new">${esc(t("card.new"))}</span>` : "") +
       (v.sponsored ? `<span class="badge-sponsored">${esc(t("card.sponsored"))}</span>` : "");
   }
   function pickLine(v) {
@@ -134,7 +138,7 @@
     const lockedCount = venues.filter(isLocked).length;
     $("result-count").textContent = filtered
       ? t("list.count", { n: list.length, total: venues.length })
-      : (S.member ? t("list.todayMember", { total: venues.length }) : t("list.today", { free: venues.length - lockedCount, locked: lockedCount }));
+      : (S.member ? t("list.todayMember", { total: venues.length }) : t("list.today", { total: venues.length, free: venues.length - lockedCount, locked: lockedCount }));
     $("empty").hidden = list.length !== 0;
     const showAds = !S.member && pass.adsForFree !== false;
     const every = pass.adEvery || 4;
@@ -246,33 +250,65 @@
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(() => { $("copy-status").textContent = t("add.copied"); }, () => {});
     };
 
+    // Photo preview (the file never leaves the phone until the owner shares it)
+    $("f-photo").addEventListener("change", () => {
+      const f = $("f-photo").files[0];
+      const img = $("photo-preview");
+      if (f) { img.src = URL.createObjectURL(f); img.hidden = false; } else img.hidden = true;
+    });
+    const today = S.today();
+    $("f-start").min = today; $("f-end").min = today;
+
     $("add-form").addEventListener("submit", (e) => {
       e.preventDefault();
       const val = (id) => $(id).value.trim();
+      const num = (id) => (val(id) === "" ? null : Number(val(id)));
       const missing = [];
       if (!val("f-name")) missing.push("business name");
       if (!val("f-category")) missing.push("category");
       if (!val("f-area")) missing.push("area");
-      if (!val("f-promo")) missing.push("promo idea");
+      if (!val("f-promo")) missing.push("what the deal is");
+      if (!val("f-end")) missing.push("end date");
+      const regular = num("f-regular"), price = num("f-price");
+      if (regular != null && price != null && price >= regular) missing.push(t("add.priceError"));
+      if (val("f-start") && val("f-end") && val("f-end") < val("f-start")) missing.push(t("add.dateError"));
+      if (!($("c1").checked && $("c2").checked && $("c3").checked)) missing.push(t("add.consents"));
       let text;
-      if (missing.length) {
+      const ready = missing.length === 0;
+      if (!ready) {
         text = t("add.missing", { list: missing.join(", ") });
       } else {
         const lines = [t("add.msgHello"), "", "Business: " + val("f-name"), "City: " + city.name,
           "Category: " + val("f-category"), "Area: " + val("f-area")];
         if (val("f-messenger")) lines.push("Messenger: " + val("f-messenger"));
-        lines.push("Promo idea: " + val("f-promo"));
-        if (val("f-regular")) lines.push("Regular price: ₱" + val("f-regular").replace(/[^\d.,]/g, ""));
+        lines.push("", "Deal: " + val("f-promo"));
+        if (val("f-details")) lines.push("Details: " + val("f-details"));
+        if (regular != null) lines.push("Regular price: ₱" + regular);
+        if (price != null) lines.push("Deal price: ₱" + price);
+        lines.push("Valid: " + (val("f-start") || "now") + " to " + val("f-end"));
+        if ($("f-photo").files[0]) lines.push("Photo: attached");
         if (val("f-contact")) lines.push("Contact name: " + val("f-contact"));
-        lines.push("", t("add.msgBye"));
+        lines.push("", "Confirmed: owner/authorized ✓, will honor the deal ✓, allows publishing ✓", "", t("add.msgBye"));
         text = lines.join("\n");
       }
       $("output-text").value = text;
       $("output").hidden = false;
       $("output-placeholder").hidden = true;
       $("copy-status").textContent = "";
+      const canShare = ready && !!navigator.share && (kind === "messenger" || kind === "whatsapp");
+      $("share-btn").hidden = !canShare;
+      $("open-messenger").hidden = !ready || !contactUrl;
       $("output").scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+
+    // Phone share sheet: sends the text and the photo together to Messenger / WhatsApp
+    $("share-btn").onclick = async () => {
+      const text = $("output-text").value;
+      const f = $("f-photo").files[0];
+      const data = { text };
+      if (f && navigator.canShare && navigator.canShare({ files: [f] })) data.files = [f];
+      try { await navigator.share(data); } catch (err) { /* cancelled */ }
+    };
 
     $("copy-btn").onclick = () => {
       const ta = $("output-text");
@@ -308,10 +344,10 @@
     areas = D.areas.filter((a) => a.city === cityId);
     const areaIds = new Set(areas.map((a) => a.id));
     const showDemo = !(D.site && D.site.showDemo === false);
-    venues = dailyOrder(D.venues.filter((v) => areaIds.has(v.area) && (showDemo || !v.demo)));
+    allVenues = D.venues.filter((v) => areaIds.has(v.area) && (showDemo || !v.demo));
+    venues = order(allVenues.filter(current));
     pass = (D.site && D.site.pass) || {};
-    const free = S.vars.free;
-    unlocked = new Set(venues.filter((v) => !expired(v)).slice(0, free).map((v) => v.id));
+    unlocked = new Set(venues.slice(0, S.vars.free).map((v) => v.id));
     setupPass();
 
     S.applyTexts();
