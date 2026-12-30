@@ -26,6 +26,8 @@ GitHub → папка `assets/img/venues/` → **Add file → Upload files** →
    - `category`: `barber`, `salon`, `food`, `fitness`, `clinic` або `stay`.
    - `area`: `korea-town`, `balibago`, `clark`, `nepo` або `marquee`.
    - `price` / `regularPrice`: числа без ₱; якщо ціни немає, то `null`.
+   - `added`: дата публікації (для позначки NEW і порядку «найновіші зверху»).
+   - `validFrom`: з якої дати показувати (порожньо = одразу).
    - `verified`: сьогоднішня дата (`РРРР-ММ-ДД`), день, коли власник підтвердив акцію.
    - `photo`: шлях до фото з кроку 2 або видаліть рядок.
 4. **Commit changes**. Сайт оновиться приблизно за хвилину.

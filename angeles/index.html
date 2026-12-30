@@ -20,6 +20,7 @@
   <div class="wrap nav-in">
     <a href="../" class="brand"><span class="logo" aria-hidden="true">%</span><span class="name" data-brand></span></a>
     <a href="#promos" class="hide-s" data-i18n="nav.promos">Promos</a>
+    <a href="#pass" class="hide-s" data-i18n="nav.pass"></a>
     <a href="#owners" class="hide-s" data-i18n="nav.owners">For business owners</a>
     <span class="spacer"></span>
     <a href="#add" class="cta"><span class="hide-s" data-i18n="nav.add"></span><span class="show-s" data-i18n="nav.addShort"></span></a>
@@ -34,7 +35,7 @@
       <p class="lede" data-i18n="city.lede"></p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="#promos" data-i18n="city.browse">Browse promos</a>
-        <a class="btn btn-ghost" href="#owners" data-i18n="city.owner">I own a business</a>
+        <a class="btn btn-ghost" href="#pass" data-i18n="city.owner"></a>
       </div>
       <ul class="hero-points">
         <li><span class="check" aria-hidden="true">✓</span> <span data-i18n="hero.points1"></span></li>
@@ -61,6 +62,10 @@
 <main>
 <section id="promos">
   <div class="wrap">
+    <div class="preview-banner" id="preview-banner" hidden>
+      <p data-i18n="pass.previewOn"></p>
+      <button type="button" class="reset-btn" id="preview-exit" data-i18n="pass.previewOff"></button>
+    </div>
     <div class="sec-head">
       <h2 data-i18n="list.title">Promos near you</h2>
       <p data-i18n="list.sub"></p>
@@ -89,6 +94,42 @@
       <div class="step"><div class="num">1</div><h3 data-i18n="steps.1t"></h3><p data-i18n="steps.1"></p></div>
       <div class="step"><div class="num">2</div><h3 data-i18n="steps.2t"></h3><p data-i18n="steps.2"></p></div>
       <div class="step"><div class="num">3</div><h3 data-i18n="steps.3t"></h3><p data-i18n="steps.3"></p></div>
+    </div>
+  </div>
+</section>
+
+<section id="pass">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="pass.title"></h2>
+      <p data-i18n="pass.sub"></p>
+    </div>
+    <div class="plans">
+      <div class="plan">
+        <h3 data-i18n="pass.freeName"></h3>
+        <p class="plan-price" data-i18n="pass.freePrice"></p>
+        <ul>
+          <li data-i18n="pass.free1"></li>
+          <li class="no" data-i18n="pass.free2"></li>
+          <li data-i18n="pass.free3"></li>
+        </ul>
+      </div>
+      <div class="plan plan-paid">
+        <span class="trial-tag" id="pass-trial" data-i18n="pass.trial"></span>
+        <h3 data-i18n="pass.paidName"></h3>
+        <p class="plan-price"><span id="pass-price"></span> <small data-i18n="pass.per"></small></p>
+        <ul>
+          <li data-i18n="pass.paid1"></li>
+          <li data-i18n="pass.paid2"></li>
+          <li data-i18n="pass.paid3"></li>
+          <li data-i18n="pass.paid4"></li>
+        </ul>
+        <a class="btn btn-primary" id="pass-cta" href="#pass" data-i18n="pass.cta"></a>
+        <div class="pass-soon" id="pass-soon" hidden>
+          <p data-i18n="pass.soon"></p>
+          <button type="button" class="btn btn-ghost" id="pass-preview" data-i18n="pass.preview"></button>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -154,16 +195,47 @@
         </div>
         <div class="field">
           <label for="f-promo" data-i18n="add.promo"></label>
-          <textarea id="f-promo" data-i18n-ph="add.promoPh" required></textarea>
+          <input id="f-promo" type="text" data-i18n-ph="add.promoPh" required>
         </div>
         <div class="field">
-          <label for="f-regular"><span data-i18n="add.regular"></span> <span class="hint" data-i18n="add.regularHint"></span></label>
-          <input id="f-regular" type="text" inputmode="numeric" placeholder="e.g. 250">
+          <label for="f-details" data-i18n="add.details"></label>
+          <textarea id="f-details" data-i18n-ph="add.detailsPh"></textarea>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-regular"><span data-i18n="add.regular"></span> <span class="hint" data-i18n="add.regularHint"></span></label>
+            <input id="f-regular" type="number" inputmode="numeric" min="0" step="1" placeholder="200">
+          </div>
+          <div class="field">
+            <label for="f-price"><span data-i18n="add.price"></span> <span class="hint" data-i18n="add.priceHint"></span></label>
+            <input id="f-price" type="number" inputmode="numeric" min="0" step="1" placeholder="150">
+          </div>
+        </div>
+        <div class="two">
+          <div class="field">
+            <label for="f-start" data-i18n="add.start"></label>
+            <input id="f-start" type="date">
+          </div>
+          <div class="field">
+            <label for="f-end" data-i18n="add.end"></label>
+            <input id="f-end" type="date" required>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-photo"><span data-i18n="add.photo"></span> <span class="hint" data-i18n="add.photoHint"></span></label>
+          <input id="f-photo" type="file" accept="image/*">
+          <img id="photo-preview" class="photo-preview" alt="" hidden>
+          <p class="hint" data-i18n="add.photoNote"></p>
         </div>
         <div class="field">
           <label for="f-contact"><span data-i18n="add.contact"></span> <span class="hint" data-i18n="add.contactHint"></span></label>
           <input id="f-contact" type="text" placeholder="e.g. Maria" autocomplete="name">
         </div>
+        <fieldset class="consents">
+          <label><input type="checkbox" id="c1" required> <span data-i18n="add.c1"></span></label>
+          <label><input type="checkbox" id="c2" required> <span data-i18n="add.c2"></span></label>
+          <label><input type="checkbox" id="c3" required> <span data-i18n="add.c3"></span></label>
+        </fieldset>
         <button type="submit" class="btn btn-teal" data-i18n="add.submit"></button>
         <p class="form-note" data-i18n="add.note"></p>
       </form>
@@ -173,7 +245,8 @@
         <p data-i18n="add.readyText"></p>
         <textarea id="output-text" readonly aria-label="Ready-to-send message"></textarea>
         <div class="copy-row">
-          <button type="button" class="btn btn-primary" id="copy-btn" data-i18n="add.copy"></button>
+          <button type="button" class="btn btn-primary" id="share-btn" hidden data-i18n="add.share"></button>
+          <button type="button" class="btn btn-ghost" id="copy-btn" data-i18n="add.copy"></button>
           <a class="btn btn-teal-o" id="open-messenger" target="_blank" rel="noopener" hidden></a>
           <span class="copy-status" id="copy-status" aria-live="polite"></span>
         </div>
@@ -191,6 +264,8 @@
 <section id="faq" class="faq">
   <div class="wrap">
     <div class="sec-head"><h2 data-i18n="faq.title"></h2></div>
+    <details><summary data-i18n="faq.q6"></summary><p data-i18n="faq.a6"></p></details>
+    <details><summary data-i18n="faq.q7"></summary><p data-i18n="faq.a7"></p></details>
     <details><summary data-i18n="faq.q1"></summary><p data-i18n="faq.a1"></p></details>
     <details><summary data-i18n="faq.q2"></summary><p data-i18n="faq.a2"></p></details>
     <details><summary data-i18n="faq.q3"></summary><p data-i18n="faq.a3"></p></details>
@@ -204,6 +279,7 @@
   <div class="wrap">
     <p><strong data-i18n="footer.about"></strong></p>
     <p data-i18n="footer.note"></p>
+    <p data-i18n="footer.company"></p>
   </div>
 </footer>
 
